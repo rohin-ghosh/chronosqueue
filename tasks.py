@@ -94,9 +94,9 @@ def execute_job(self, job_id: int, task_name: str, task_args: str = None, task_k
         
         # Execute the task
         logger.info(f"Executing job {job_id}: {task_name} with args={args}, kwargs={kwargs}")
-        result = task.apply(args=args, kwargs=kwargs)
+        result = task(*args, **kwargs)  
         
-        return result.get()
+        return result
         
     except Exception as e:
         logger.error(f"Error executing job {job_id}: {e}")
@@ -111,4 +111,13 @@ def example_task(message: str = "Hello from Celery!"):
     """Example task that can be scheduled"""
     logger.info(f"Example task executed: {message}")
     return {"status": "success", "message": message}
+
+
+# Task that always fails - for retry testing
+@celery_app.task(name="failing_task")
+def failing_task(should_fail: bool = True, fail_message: str = "Intentional failure for testing"):
+    """Task that always fails - used for retry behavior testing"""
+    if should_fail:
+        raise Exception(fail_message)
+    return {"status": "success", "message": "Task completed successfully"}
 

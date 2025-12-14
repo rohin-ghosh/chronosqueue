@@ -9,4 +9,7 @@ python-dotenv==1.0.0
 pydantic==2.5.0
 pydantic-settings==2.1.0
 croniter==2.0.1
+httpx==0.25.2
+pandas==2.1.4
+matplotlib==3.8.2
 
